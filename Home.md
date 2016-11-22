@@ -3,7 +3,7 @@
 # 说明 
 在 http 服务读取 html 文件内容后，调用 httpd.parse_htmlua(htmlua) 函数进行解析，内容返回给 浏览器。  
 
-使用形如 <? _lua代码_ ?> 到标签在 html 中嵌入 lua ，类似 php 之类的脚本。  
+使用形如 <? _lua代码_ ?> 的标签在 html 中嵌入 lua ，类似 php 之类的脚本。  
 嵌入脚本用法说明：   
 1、用内置的 echo() 输入字符串到 html 内容。  
 2、lua代码块之外的内容也受 lua 脚本的逻辑控制，例如，下面的代码将在浏览器上产生 10 行字  
@@ -12,6 +12,7 @@
 # 示例  
 文件 ./examples/index.html 是一个包含 lua 脚本的 html 文件例子,内容如下：
     ![](https://cloud.githubusercontent.com/assets/959154/20489231/d1969c78-b044-11e6-85da-757d3ba0ba6a.png)
+  
 examples 下的服务 simple_htmlua.lua 是一个支持解析该脚本的服务。在代码中加入  skynet.newservice("simple_htmlua") 启动，端口为 8001；  
 在浏览器中输入： http://127.0.0.1:8001/index.html 会显示该文件解析结果：
 
